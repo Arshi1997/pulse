@@ -7,7 +7,7 @@ configMapGenerator:
     behavior: merge
     literals:
       - APP_ENV=dev
-      - MESSAGE=hello from dev
+      - MESSAGE=hello from dev v2
 patches:
   - target: { kind: Deployment, name: pulse }
     patch: |-
