@@ -1,0 +1,23 @@
+namespace: pulse-dev
+resources:
+  - namespace.yaml
+  - ../../base
+configMapGenerator:
+  - name: pulse-config
+    behavior: merge
+    literals:
+      - APP_ENV=dev
+      - MESSAGE=hello from dev
+patches:
+  - target: { kind: Deployment, name: pulse }
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+  - target: { kind: PodDisruptionBudget, name: pulse }
+    patch: |-
+      $patch: delete
+      apiVersion: policy/v1
+      kind: PodDisruptionBudget
+      metadata:
+        name: pulse

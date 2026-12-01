@@ -1,0 +1,23 @@
+namespace: pulse-prod
+resources:
+  - namespace.yaml
+  - ../../base
+  - hpa.yaml
+configMapGenerator:
+  - name: pulse-config
+    behavior: merge
+    literals:
+      - APP_ENV=prod
+      - MESSAGE=hello from prod
+patches:
+  - target: { kind: Deployment, name: pulse }
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 3
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/requests/cpu
+        value: 100m
+      - op: replace
+        path: /spec/template/spec/topologySpreadConstraints/0/whenUnsatisfiable
+        value: DoNotSchedule

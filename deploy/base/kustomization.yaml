@@ -1,0 +1,15 @@
+resources:
+  - serviceaccount.yaml
+  - deployment.yaml
+  - service.yaml
+  - pdb.yaml
+labels:
+  - pairs:
+      app.kubernetes.io/name: pulse
+      app.kubernetes.io/part-of: pulse
+    includeSelectors: false
+configMapGenerator:
+  - name: pulse-config
+    literals:
+      - APP_ENV=base
+      - MESSAGE=hello
