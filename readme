@@ -1,0 +1,32 @@
+cd ~/pulse
+cat > README.md <<'EOF'
+# pulse
+
+A tiny Python web service used to practice Kubernetes deployment patterns
+on a local kind cluster.
+
+## What it demonstrates
+- Kustomize base + dev/prod overlays
+- Per-environment config via configMapGenerator
+- HPA, PodDisruptionBudget, topology spread across zones
+- Readiness and liveness probes
+- Hardened container: non-root user, read-only filesystem, dropped capabilities
+
+## Layout
+- `app/` : Python app and Dockerfile
+- `deploy/base/` : shared manifests
+- `deploy/overlays/dev|prod/` : environment differences
+
+## Run locally
+    docker build -t pulse:0.2.0 app/
+    docker run -p 8080:8080 pulse:0.2.0
+    curl localhost:8080
+
+## Deploy to a kind cluster
+    kind create cluster --name lab --config kind-config.yaml
+    kind load docker-image pulse:0.2.0 --name lab
+    kubectl apply -k deploy/overlays/dev
+
+## What I learned
+(Add 3 to 5 lines in your own words: PDB vs topology spread, readiness vs liveness, SIGTERM handling.)
+EOF
